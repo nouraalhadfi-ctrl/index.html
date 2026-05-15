@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فضائل عشرة ذي الحجة - مدرسة الثميد</title>
+
+<!-- ======================================================
+     تطبيق تعليمي تفاعلي: فضائل عشرة ذي الحجة
+     مدرسة الثميد الحلقة الأولى والثانية والثالثة بنات
+     إعداد المعلمة: نوره حمد
+     مديرة المدرسة: ميثاء مطر الكتبي
+====================================================== -->
+
+<style>
+/* ===== متغيرات الألوان والتصميم ===== */
+:root {
+  --gold: #F5A623;
+  --gold-light: #FFD27F;
+  --gold-dark: #C8860A;
+  --green: #1B8A5A;
+  --green-light: #27C37E;
+  --green-dark: #0E5C3A;
+  --purple: #6C3FA0;
+  --purple-light: #9B6DD4;
+  --blue: #1565C0;
+  --blue-light: #42A5F5;
+  --red: #C0392B;
+  --red-light: #E74C3C;
+  --bg: #FDF6E3;
+  --white: #FFFFFF;
+  --text-dark: #2C1810;
+  --text-mid: #5D4037;
+  --shadow: 0 8px 32px rgba(0,0,0,0.18);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+/* ===== إعادة تعيين عامة ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, 'Noto Kufi Arabic', Arial, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-dark);
+  direction: rtl;
+}
+
+/* ===== خلفية متحركة ===== */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, #0E3D27 0%, #1B5E3A 30%, #0D3B6E 70%, #1A1060 100%);
+  overflow: hidden;
+}
+.bg-animated::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: radial-gradient(ellipse at 30% 40%, rgba(245,166,35,0.18) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 60%, rgba(107,63,160,0.18) 0%, transparent 60%);
+  animation: bgPulse 8s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  from { transform: scale(1) rotate(0deg); }
+  to   { transform: scale(1.1) rotate(5deg); }
+}
+
+/* نجوم الخلفية */
+.stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.4); }
+}
+
+/* ===== حاوية التطبيق ===== */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* ===== الشاشات ===== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease;
+}
+.screen.active { display: flex; flex-direction: column; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== شاشة الترحيب ===== */
+#welcome-screen {
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.welcome-card {
+  background: rgba(255,255,255,0.97);
+  border-radius: 30px;
+  padding: 40px 36px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 3px var(--gold);
+  text-align: center;
+}
+.school-logo {
+  font-size: 64px;
+  margin-bottom: 8px;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.school-name {
+  font-size: 13px;
+  color: var(--green);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+.app-title {
+  font-size: 26px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 12px 0 6px;
+  text-shadow: none;
+}
+.app-subtitle {
+  font-size: 13px;
+  color: var(--text-mid);
+  margin-bottom: 24px;
+}
+.input-group {
+  margin-bottom: 16px;
+  text-align: right;
+}
+.input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+.input-group input, .input-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  background: #FAFAFA;
+  direction: rtl;
+}
+.input-group input:focus, .input-group select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.2);
+}
+.btn-start {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px rgba(200,134,10,0.4);
+  font-family: inherit;
+  margin-top: 8px;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,134,10,0.5); }
+.btn-start:active { transform: translateY(0); }
+
+.teachers-info {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #ddd;
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.8;
+}
+
+/* ===== شريط علوي ثابت ===== */
+#top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(135deg, rgba(14,61,39,0.97), rgba(13,59,110,0.97));
+  backdrop-filter: blur(12px);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  border-bottom: 2px solid var(--gold);
+}
+.top-bar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-light);
+  flex: 1;
+  min-width: 120px;
+}
+.top-bar-num {
+  background: var(--gold);
+  color: white;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.top-bar-progress-wrap {
+  flex: 2;
+  min-width: 120px;
+}
+.top-bar-progress-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 3px;
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+}
+.top-bar-points {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* ===== حاوية النشاط ===== */
+#activity-screen {
+  flex: 1;
+  padding: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+.activity-card {
+  background: rgba(255,255,255,0.97);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+.activity-title {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--green-dark);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.activity-desc {
+  font-size: 14px;
+  color: var(--text-mid);
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: #F0FFF4;
+  border-right: 4px solid var(--green);
+  border-radius: 8px;
+}
+
+/* ===== نشاط 1: اختيار من متعدد ===== */
+.quiz-question {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  line-height: 1.6;
+  padding: 14px;
+  background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+  border-radius: var(--radius-sm);
+  border: 1px solid #A5D6A7;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.option-btn {
+  padding: 14px 12px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.25s;
+  text-align: center;
+  direction: rtl;
+  line-height: 1.4;
+}
+.option-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: #FFF8E1;
+  transform: translateY(-2px);
+}
+.option-btn.correct {
+  border-color: var(--green);
+  background: #E8F5E9;
+  color: var(--green-dark);
+  animation: correctPop 0.4s ease;
+}
+.option-btn.wrong {
+  border-color: var(--red);
+  background: #FFEBEE;
+  color: var(--red);
+}
+@keyframes correctPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.feedback-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 10px;
+  display: none;
+}
+.feedback-box.show { display: block; animation: fadeIn 0.3s ease; }
+.feedback-box.correct { background: #E8F5E9; color: var(--green-dark); border: 1px solid #A5D6A7; }
+.feedback-box.wrong   { background: #FFEBEE; color: var(--red);        border: 1px solid #FFCDD2; }
+
+.q-counter {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 10px;
+  text-align: left;
+}
+.q-score-mini {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 16px;
+}
+
+/* ===== نشاط 2: خط زمني ===== */
+.timeline-wrap {
+  position: relative;
+  padding-right: 30px;
+}
+.timeline-line {
+  position: absolute;
+  right: 14px;
+  top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--gold), var(--green));
+  border-radius: 2px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.timeline-dot {
+  position: absolute;
+  right: -22px;
+  top: 16px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid white;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s, background 0.3s;
+}
+.timeline-item.revealed .timeline-dot {
+  background: var(--green);
+  transform: scale(1.3);
+}
+.timeline-header {
+  background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+  border: 2px solid var(--gold-light);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--gold-dark);
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timeline-item.revealed .timeline-header {
+  border-color: var(--green);
+  background: linear-gradient(135deg, #E8F5E9, #F1F8E9);
+  color: var(--green-dark);
+}
+.timeline-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(.4,0,.2,1);
+}
+.timeline-item.revealed .timeline-body { max-height: 200px; }
+.timeline-content {
+  background: white;
+  border: 1px solid #ddd;
+  border-top: none;
+  padding: 14px 16px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+.timeline-badge {
+  background: var(--gold);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 11px;
+  margin-right: auto;
+}
+.timeline-item.revealed .timeline-badge {
+  background: var(--green);
+}
+
+/* ===== نشاط 3: مطابقة ===== */
+.match-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.match-col-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-mid);
+  margin-bottom: 8px;
+  text-align: center;
+  padding: 6px;
+  background: #F5F5F5;
+  border-radius: 8px;
+}
+.match-item {
+  padding: 12px 14px;
+  border: 2px solid #ddd;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.25s;
+  background: white;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+  line-height: 1.4;
+}
+.match-item:hover:not(.matched):not(.wrong-match) {
+  border-color: var(--purple-light);
+  background: #F3E5F5;
+}
+.match-item.selected {
+  border-color: var(--purple);
+  background: #EDE7F6;
+  box-shadow: 0 0 0 3px rgba(108,63,160,0.25);
+  transform: scale(1.03);
+}
+.match-item.matched {
+  border-color: var(--green);
+  background: #E8F5E9;
+  color: var(--green-dark);
+  pointer-events: none;
+}
+.match-item.wrong-match {
+  border-color: var(--red);
+  background: #FFEBEE;
+  animation: shake 0.4s ease;
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25%      { transform: translateX(-6px); }
+  75%      { transform: translateX(6px); }
+}
+.match-left-col, .match-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== نشاط 4: بطاقات كشف ===== */
+.flip-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.flip-card {
+  height: 130px;
+  perspective: 800px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+}
+.flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.flip-card-front {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: white;
+}
+.flip-card-back {
+  background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+  color: var(--text-dark);
+  border: 2px solid var(--gold);
+  transform: rotateY(180deg);
+}
+.flip-card-front .card-icon { font-size: 32px; margin-bottom: 8px; }
+.flip-card-front .card-label { font-size: 13px; font-weight: 700; }
+.flip-card-back .card-info { font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--text-dark); }
+.flip-card-back .card-emoji { font-size: 22px; margin-bottom: 6px; }
+.flip-cards-note {
+  font-size: 12px;
+  color: var(--text-mid);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* ===== أزرار عامة ===== */
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--green-dark), var(--green));
+  color: white;
+  box-shadow: 0 4px 16px rgba(27,138,90,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(27,138,90,0.45); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: white;
+  box-shadow: 0 4px 16px rgba(200,134,10,0.35);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,134,10,0.45); }
+.btn-purple {
+  background: linear-gradient(135deg, var(--purple), var(--purple-light));
+  color: white;
+  box-shadow: 0 4px 16px rgba(108,63,160,0.35);
+}
+.btn-purple:hover { transform: translateY(-2px); }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green-dark);
+}
+.btn-outline:hover { background: var(--green); color: white; }
+
+.btn-wrap {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* ===== شاشة النتائج ===== */
+#results-screen {
+  padding: 20px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.results-card {
+  background: rgba(255,255,255,0.97);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  max-width: 560px;
+  width: 100%;
+  margin: 20px auto;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.results-trophy { font-size: 64px; animation: bounce 1.5s ease-in-out infinite; }
+.results-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--gold-dark);
+  margin: 12px 0 4px;
+}
+.results-student { font-size: 18px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
+.results-grade   { font-size: 14px; color: var(--text-mid); margin-bottom: 20px; }
+
+.score-circle-wrap { display: flex; justify-content: center; margin: 20px 0; }
+.score-circle {
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold) 0%, var(--gold-light) var(--pct, 0%), #eee var(--pct, 0%));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 900; color: var(--gold-dark);
+  box-shadow: 0 0 0 8px white, 0 0 0 10px var(--gold-light);
+  position: relative;
+  transition: --pct 1s;
+}
+
+.activities-breakdown {
+  text-align: right;
+  margin: 16px 0;
+}
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  background: #F5F5F5;
+}
+.breakdown-icon { font-size: 20px; }
+.breakdown-name { flex: 1; font-size: 14px; font-weight: 600; }
+.breakdown-score {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--green-dark);
+}
+.breakdown-bar-wrap { flex: 2; height: 6px; background: #ddd; border-radius: 3px; overflow: hidden; }
+.breakdown-bar { height: 100%; background: var(--green); border-radius: 3px; transition: width 1s ease; }
+
+.result-message {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 16px 0;
+  line-height: 1.6;
+}
+.result-message.excellent { background: #E8F5E9; color: var(--green-dark); border: 2px solid #A5D6A7; }
+.result-message.good      { background: #FFF8E1; color: var(--gold-dark);  border: 2px solid var(--gold-light); }
+.result-message.tryagain  { background: #FFEBEE; color: var(--red);        border: 2px solid #FFCDD2; }
+
+/* ===== Canvas شهادة ===== */
+#cert-wrap {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+#cert-canvas {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.cert-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin: 20px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* ===== تأثيرات احتفالية ===== */
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall var(--dur, 3s) var(--del, 0s) linear forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== نقاط تفاعل ===== */
+.point-popup {
+  position: fixed;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  animation: pointFloat 1.2s ease forwards;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+@keyframes pointFloat {
+  0%   { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.4); }
+}
+
+/* ===== مستجيب للجوال ===== */
+@media (max-width: 520px) {
+  .welcome-card { padding: 28px 18px; }
+  .app-title { font-size: 20px; }
+  .options-grid { grid-template-columns: 1fr; }
+  .match-wrap { grid-template-columns: 1fr; }
+  .flip-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .activity-card { padding: 20px 16px; }
+  #top-bar { padding: 8px 12px; gap: 8px; }
+  .top-bar-title { font-size: 12px; }
+}
+
+/* ===== قسم انتهاء النشاط ===== */
+.activity-done-banner {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white;
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+/* ===== loading ===== */
+.timeline-hint {
+  font-size: 12px;
+  color: var(--text-mid);
+  margin-bottom: 14px;
+  text-align: center;
+  background: #FFFDE7;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px dashed var(--gold-light);
+}
+</style>
+</head>
+<body>
+
+<!-- خلفية متحركة -->
+<div class="bg-animated"></div>
+<div class="stars" id="stars-bg"></div>
+
+<div id="app">
+
+  <!-- ===================== شاشة الترحيب ===================== -->
+  <div id="welcome-screen" class="screen active">
+    <div class="welcome-card">
+      <div class="school-logo">🕌</div>
+      <div class="school-name">مدرسة الثميد<br>الحلقة الأولى والثانية والثالثة — بنات</div>
+      <div class="app-title">✨ فضائل عشرة ذي الحجة ✨</div>
+      <div class="app-subtitle">مسابقة تعليمية تفاعلية — 4 أنشطة ممتعة 🌙</div>
+
+      <div class="input-group">
+        <label>👩‍🎓 اسمك الكريم</label>
+        <input type="text" id="student-name" placeholder="اكتبي اسمك هنا..." maxlength="50">
+      </div>
+      <div class="input-group">
+        <label>📚 صفّك</label>
+        <select id="student-grade">
+          <option value="">— اختاري صفّك —</option>
+          <option>الصف الأول</option>
+          <option>الصف الثاني</option>
+          <option>الصف الثالث</option>
+          <option>الصف الرابع</option>
+          <option>الصف الخامس</option>
+          <option>الصف السادس</option>
+          <option>الصف السابع</option>
+          <option>الصف الثامن</option>
+          <option>الصف التاسع</option>
+          <option>الصف العاشر</option>
+          <option>الصف الحادي عشر</option>
+          <option>الصف الثاني عشر</option>
+        </select>
+      </div>
+      <button class="btn-start" onclick="startQuiz()">🚀 ابدأي المسابقة!</button>
+
+      <div class="teachers-info">
+        إعداد المعلمة: <strong>نوره حمد</strong><br>
+        إشراف مديرة المدرسة: <strong>ميثاء مطر الكتبي</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== شريط علوي ثابت ===================== -->
+  <div id="top-bar" style="display:none">
+    <div class="top-bar-title" id="tb-title">النشاط 1</div>
+    <div class="top-bar-num" id="tb-num">1 / 4</div>
+    <div class="top-bar-progress-wrap">
+      <div class="top-bar-progress-label">التقدم في المسابقة</div>
+      <div class="progress-bar"><div class="progress-fill" id="tb-progress" style="width:0%"></div></div>
+    </div>
+    <div class="top-bar-points" id="tb-points">0 نقطة</div>
+  </div>
+
+  <!-- ===================== شاشة الأنشطة ===================== -->
+  <div id="activity-screen" class="screen" style="padding-bottom:40px">
+    <!-- سيُعبّأ بـ JavaScript -->
+  </div>
+
+  <!-- ===================== شاشة النتائج ===================== -->
+  <div id="results-screen" class="screen" style="padding:20px; align-items:center">
+    <!-- سيُعبّأ بـ JavaScript -->
+  </div>
+
+</div><!-- /app -->
+
+<script>
+/* =====================================================
+   ⚙️ بيانات قابلة للتعديل بسهولة
+===================================================== */
+const CONFIG = {
+  schoolName:  "مدرسة الثميد — الحلقة الأولى والثانية والثالثة بنات",
+  teacherName: "نوره حمد",
+  principalName: "ميثاء مطر الكتبي",
+  quizTitle:   "فضائل عشرة ذي الحجة",
+  pointsPerActivity: 25,
+};
+
+/* =====================================================
+   📚 بيانات المحتوى التعليمي
+===================================================== */
+
+// نشاط 1: أسئلة الاختيار من متعدد
+const MCQ_DATA = [
+  {
+    q: "ما هي أفضل الأيام عند الله تعالى؟",
+    opts: ["أيام شهر رمضان", "العشر الأوائل من ذي الحجة", "أيام شهر شعبان", "أيام شهر محرم"],
+    ans: 1,
+    expl: "قال النبي ﷺ: «ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام» يعني أيام العشر."
+  },
+  {
+    q: "بماذا أقسم الله تعالى في قوله: (والفجر وليالٍ عشر)؟",
+    opts: ["بعشر ذي القعدة", "بعشر المحرم", "بعشر ذي الحجة", "بعشر رمضان"],
+    ans: 2,
+    expl: "أقسم الله بليالي عشر ذي الحجة تعظيمًا لشأنها، وهذا يدل على مكانتها العظيمة."
+  },
+  {
+    q: "ما اليوم الذي يُستحب فيه الصيام بشكل خاص في عشر ذي الحجة؟",
+    opts: ["يوم السابع", "يوم العاشر", "يوم عرفة", "يوم الثامن"],
+    ans: 2,
+    expl: "صيام يوم عرفة يكفّر السنة الماضية والسنة القادمة."
+  },
+  {
+    q: "أي الأعمال أفضل في عشر ذي الحجة بعد الجهاد؟",
+    opts: ["الصدقة فقط", "الصيام فقط", "التلاوة فقط", "الأعمال الصالحة عامةً كالذكر والصدقة والصلاة"],
+    ans: 3,
+    expl: "قال ﷺ: «ما من أيام العمل الصالح فيها أحب إلى الله من هذه الأيام»، فالعمل الصالح بجميع أنواعه مفضّل."
+  },
+  {
+    q: "ما هو يوم النحر؟",
+    opts: ["التاسع من ذي الحجة", "العاشر من ذي الحجة", "الثامن من ذي الحجة", "الحادي عشر"],
+    ans: 1,
+    expl: "يوم النحر هو العاشر من ذي الحجة، وهو يوم عيد الأضحى المبارك."
+  },
+];
+
+// نشاط 2: الخط الزمني
+const TIMELINE_DATA = [
+  { day: "اليوم الأول", icon: "🌙", color: "#1B8A5A", title: "بداية العشر المباركة", info: "بداية أفضل الأيام. يُستحب الإكثار من الأعمال الصالحة: الذكر، الدعاء، التكبير، وقراءة القرآن." },
+  { day: "اليوم الثامن", icon: "🕋", color: "#1565C0", title: "يوم التروية", info: "يتوجه الحجاج إلى منى ويحيون ليلتهم فيها. سُمي بالتروية لأن الحجاج كانوا يتروّون (يستقون) الماء فيه." },
+  { day: "اليوم التاسع", icon: "⭐", color: "#F5A623", title: "يوم عرفة — أعظم الأيام", info: "أعظم أيام العشر على الإطلاق. يقف الحجاج بعرفة. صومه لغير الحاج يكفّر سنتين. الله يباهي ملائكته بأهل عرفة." },
+  { day: "اليوم العاشر", icon: "🎉", color: "#C0392B", title: "يوم عيد الأضحى ويوم النحر", info: "أفضل الأيام في السنة. يذبح الحجاج هداياهم. تُقام صلاة العيد. تُؤدى أعمال الحج الكبرى: رمي الجمرة والحلق والطواف." },
+  { day: "أيام 11-13", icon: "🌿", color: "#6C3FA0", title: "أيام التشريق", info: "أيام أكل وشرب وذكر لله. يتابع الحجاج شعائرهم في منى. يُكره الصيام فيها للحاج." },
+];
+
+// نشاط 3: المطابقة
+const MATCH_DATA = [
+  { left: "يوم عرفة",       right: "التاسع من ذي الحجة",    id: "A" },
+  { left: "يوم النحر",      right: "العاشر من ذي الحجة",    id: "B" },
+  { left: "يوم التروية",    right: "الثامن من ذي الحجة",    id: "C" },
+  { left: "أيام التشريق",  right: "11 و12 و13 ذي الحجة",   id: "D" },
+  { left: "ليالٍ عشر",     right: "أقسم الله بها في القرآن", id: "E" },
+];
+
+// نشاط 4: بطاقات الكشف
+const FLIP_DATA = [
+  { icon: "📿", front: "التكبير والتهليل",   back: "من أفضل الأعمال في العشر: «الله أكبر، لا إله إلا الله، الحمد لله»" },
+  { icon: "🌅", front: "صيام الأيام",        back: "يُستحب صوم التسع الأوائل، وأفضلها صوم يوم عرفة" },
+  { icon: "📖", front: "قراءة القرآن",       back: "يُستحب الإكثار من تلاوة القرآن تعظيمًا لهذه الأيام المباركة" },
+  { icon: "🐑", front: "الأضحية",           back: "ذبح الأضحية في عيد الأضحى إحياءً لسنة سيدنا إبراهيم عليه السلام" },
+  { icon: "💛", front: "الصدقة",            back: "الصدقة في هذه الأيام مضاعفة الأجر، وهي من أحب الأعمال إلى الله" },
+  { icon: "🤲", front: "الدعاء",            back: "يوم عرفة أعظم أيام الدعاء والله تعالى يستجيب فيه للداعين" },
+];
+
+/* =====================================================
+   🗄️ حالة التطبيق
+===================================================== */
+let state = {
+  name: "", grade: "",
+  currentActivity: 0,   // 0-3 (4 أنشطة)
+  totalPoints: 0,
+  activityPoints: [0, 0, 0, 0],
+  activityDone: [false, false, false, false],
+};
+
+/* =====================================================
+   ⭐ إنشاء نجوم الخلفية
+===================================================== */
+(function createStars() {
+  const c = document.getElementById('stars-bg');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${size}px;height:${size}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      animation-delay:${Math.random()*4}s
+    `;
+    c.appendChild(s);
+  }
+})();
+
+/* =====================================================
+   🚀 بدء المسابقة
+===================================================== */
+function startQuiz() {
+  const name  = document.getElementById('student-name').value.trim();
+  const grade = document.getElementById('student-grade').value;
+  if (!name)  { alert('يرجى كتابة اسمك!'); return; }
+  if (!grade) { alert('يرجى اختيار صفّك!'); return; }
+  state.name  = name;
+  state.grade = grade;
+  state.currentActivity = 0;
+  state.totalPoints = 0;
+  state.activityPoints = [0,0,0,0];
+  state.activityDone   = [false,false,false,false];
+
+  showScreen('activity');
+  document.getElementById('top-bar').style.display = 'flex';
+  renderActivity(0);
+  updateTopBar();
+}
+
+/* =====================================================
+   📺 إدارة الشاشات
+===================================================== */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const map = { welcome:'welcome-screen', activity:'activity-screen', results:'results-screen' };
+  document.getElementById(map[name]).classList.add('active');
+}
+
+/* =====================================================
+   📊 تحديث الشريط العلوي
+===================================================== */
+function updateTopBar() {
+  const titles = ['النشاط ١: اختيار من متعدد','النشاط ٢: الخط الزمني','النشاط ٣: المطابقة','النشاط ٤: بطاقات الكشف'];
+  const n = state.currentActivity;
+  document.getElementById('tb-title').textContent    = titles[Math.min(n, 3)];
+  document.getElementById('tb-num').textContent      = `${Math.min(n+1,4)} / 4`;
+  document.getElementById('tb-progress').style.width = `${Math.min((n / 4)*100 + 5, 100)}%`;
+  document.getElementById('tb-points').textContent   = `${state.totalPoints} نقطة`;
+}
+
+function refreshTopBarPoints() {
+  document.getElementById('tb-points').textContent = `${state.totalPoints} نقطة`;
+}
+
+/* =====================================================
+   🎯 عرض النشاط المناسب
+===================================================== */
+function renderActivity(idx) {
+  state.currentActivity = idx;
+  const el = document.getElementById('activity-screen');
+  el.innerHTML = '';
+  if (idx === 0) renderMCQ(el);
+  else if (idx === 1) renderTimeline(el);
+  else if (idx === 2) renderMatch(el);
+  else if (idx === 3) renderFlipCards(el);
+  el.scrollIntoView({ behavior: 'smooth' });
+}
+
+/* =====================================================
+   🎮 نشاط 1: الاختيار من متعدد
+===================================================== */
+function renderMCQ(container) {
+  let currentQ = 0;
+  let earned   = 0;
+  const maxPts = CONFIG.pointsPerActivity;
+  const ptsPerQ = maxPts / MCQ_DATA.length;
+  const answered = new Array(MCQ_DATA.length).fill(false);
+
+  function buildQ(idx) {
+    const d = MCQ_DATA[idx];
+    return `
+    <div class="activity-card" id="mcq-card">
+      <div class="activity-title">📝 اختيار من متعدد</div>
+      <div class="activity-desc">اختاري الإجابة الصحيحة ثم انتقلي للسؤال التالي.</div>
+      <div class="q-counter">السؤال ${idx+1} من ${MCQ_DATA.length}</div>
+      <div class="q-score-mini" id="mcq-score-mini">نقاطك حتى الآن: ${earned.toFixed(0)} / ${maxPts}</div>
+      <div class="quiz-question">${d.q}</div>
+      <div class="options-grid" id="opts-grid">
+        ${d.opts.map((o,i) => `<button class="option-btn" id="opt-${i}" onclick="handleOpt(${i},${idx})">${o}</button>`).join('')}
+      </div>
+      <div class="feedback-box" id="feedback"></div>
+      <div class="btn-wrap" id="mcq-nav" style="display:none">
+        ${idx < MCQ_DATA.length-1
+          ? `<button class="btn btn-primary" onclick="nextMCQ(${idx+1})">التالي ←</button>`
+          : `<button class="btn btn-gold" onclick="finishMCQ()">إنهاء النشاط 🎉</button>`}
+      </div>
+    </div>`;
+  }
+
+  container.innerHTML = buildQ(0);
+
+  window.handleOpt = function(optIdx, qIdx) {
+    if (answered[qIdx]) return;
+    answered[qIdx] = true;
+    const d    = MCQ_DATA[qIdx];
+    const grid = document.getElementById('opts-grid');
+    const fb   = document.getElementById('feedback');
+    Array.from(grid.children).forEach(b => b.disabled = true);
+    if (optIdx === d.ans) {
+      grid.children[optIdx].classList.add('correct');
+      fb.textContent = '✅ أحسنتِ! ' + d.expl;
+      fb.className   = 'feedback-box show correct';
+      earned += ptsPerQ;
+      showPointPopup('+' + ptsPerQ.toFixed(0));
+    } else {
+      grid.children[optIdx].classList.add('wrong');
+      grid.children[d.ans].classList.add('correct');
+      fb.textContent = '❌ الإجابة: ' + d.opts[d.ans] + '. ' + d.expl;
+      fb.className   = 'feedback-box show wrong';
+    }
+    document.getElementById('mcq-score-mini').textContent = `نقاطك حتى الآن: ${earned.toFixed(0)} / ${maxPts}`;
+    document.getElementById('mcq-nav').style.display = 'flex';
+  };
+
+  window.nextMCQ = function(nextIdx) {
+    currentQ = nextIdx;
+    container.innerHTML = buildQ(nextIdx);
+    container.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  window.finishMCQ = function() {
+    if (!state.activityDone[0]) {
+      state.activityPoints[0] = Math.round(earned);
+      state.totalPoints       += Math.round(earned);
+      state.activityDone[0]   = true;
+      refreshTopBarPoints();
+    }
+    launchConfetti();
+    container.innerHTML = `
+      <div class="activity-card">
+        <div class="activity-title">📝 نشاط الاختيار من متعدد</div>
+        <div class="activity-done-banner">🎉 أتممتِ النشاط! نقاطك: ${state.activityPoints[0]} / 25</div>
+        <div class="btn-wrap">
+          <button class="btn btn-primary" onclick="renderActivity(1)">النشاط التالي: الخط الزمني ←</button>
+        </div>
+      </div>`;
+    updateTopBar();
+  };
+}
+
+/* =====================================================
+   ⏳ نشاط 2: الخط الزمني
+===================================================== */
+function renderTimeline(container) {
+  const revealedSet = new Set();
+  const ptsEach = CONFIG.pointsPerActivity / TIMELINE_DATA.length;
+
+  container.innerHTML = `
+    <div class="activity-card">
+      <div class="activity-title">📅 الخط الزمني التفاعلي</div>
+      <div class="activity-desc">انقري على كل يوم لاكتشاف فضائله ومعلوماته! 🕌</div>
+      <div class="timeline-hint">💡 انقري على كل محطة لفتحها والحصول على نقاط!</div>
+      <div class="timeline-wrap" id="timeline-items">
+        ${TIMELINE_DATA.map((d,i) => `
+        <div class="timeline-item" id="tl-${i}" onclick="revealTimeline(${i})">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <span>${d.icon}</span>
+            <span>${d.day}: ${d.title}</span>
+            <span class="timeline-badge" id="tl-badge-${i}">انقري</span>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-content">${d.info}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="btn-wrap" id="tl-nav" style="display:none">
+        <button class="btn btn-gold" onclick="finishTimeline()">إنهاء النشاط 🎉</button>
+      </div>
+    </div>`;
+
+  window.revealTimeline = function(idx) {
+    const el = document.getElementById(`tl-${idx}`);
+    el.classList.toggle('revealed');
+    if (!revealedSet.has(idx) && el.classList.contains('revealed')) {
+      revealedSet.add(idx);
+      document.getElementById(`tl-badge-${idx}`).textContent = '✅ تم';
+      showPointPopup('+' + Math.round(ptsEach));
+      if (revealedSet.size === TIMELINE_DATA.length) {
+        document.getElementById('tl-nav').style.display = 'flex';
+      }
+    }
+  };
+
+  window.finishTimeline = function() {
+    if (!state.activityDone[1]) {
+      const pts = Math.round(revealedSet.size * ptsEach);
+      state.activityPoints[1] = pts;
+      state.totalPoints      += pts;
+      state.activityDone[1]  = true;
+      refreshTopBarPoints();
+    }
+    launchConfetti();
+    container.innerHTML = `
+      <div class="activity-card">
+        <div class="activity-title">📅 نشاط الخط الزمني</div>
+        <div class="activity-done-banner">🎉 أتممتِ النشاط! نقاطك: ${state.activityPoints[1]} / 25</div>
+        <div class="btn-wrap">
+          <button class="btn btn-primary" onclick="renderActivity(2)">النشاط التالي: المطابقة ←</button>
+        </div>
+      </div>`;
+    updateTopBar();
+  };
+}
+
+/* =====================================================
+   🔗 نشاط 3: المطابقة
+===================================================== */
+function renderMatch(container) {
+  let matched  = 0;
+  let attempts = 0;
+  let selected = null; // { side, idx }
+  const ptsEach  = CONFIG.pointsPerActivity / MATCH_DATA.length;
+  const matchedSet = new Set();
+
+  // نخلط العناصر اليمنى
+  const rightShuffled = [...MATCH_DATA].map((_,i)=>i).sort(() => Math.random()-0.5);
+
+  container.innerHTML = `
+    <div class="activity-card">
+      <div class="activity-title">🔗 نشاط المطابقة</div>
+      <div class="activity-desc">انقري على عنصر من اليمين ثم الذي يطابقه من اليسار!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px">
+        <div class="match-col-title">📌 اليوم / الحدث</div>
+        <div class="match-col-title">📌 التفصيل / التاريخ</div>
+      </div>
+      <div class="match-wrap">
+        <div class="match-left-col" id="match-left">
+          ${MATCH_DATA.map((d,i)=>`
+            <div class="match-item" id="ml-${i}" data-side="left" data-idx="${i}" onclick="handleMatchClick('left',${i})">
+              ${d.left}
+            </div>`).join('')}
+        </div>
+        <div class="match-right-col" id="match-right">
+          ${rightShuffled.map((origIdx,i)=>`
+            <div class="match-item" id="mr-${i}" data-side="right" data-orig="${origIdx}" data-pos="${i}" onclick="handleMatchClick('right',${i},${origIdx})">
+              ${MATCH_DATA[origIdx].right}
+            </div>`).join('')}
+        </div>
+      </div>
+      <div id="match-msg" style="text-align:center;font-size:14px;font-weight:700;min-height:24px;margin-top:8px"></div>
+      <div class="btn-wrap" id="match-nav" style="display:none">
+        <button class="btn btn-gold" onclick="finishMatch()">إنهاء النشاط 🎉</button>
+      </div>
+    </div>`;
+
+  window.handleMatchClick = function(side, posIdx, origIdx) {
+    if (side === 'left') {
+      // إلغاء تحديد السابق
+      if (selected && selected.side === 'left') {
+        const prev = document.getElementById(`ml-${selected.idx}`);
+        if (prev && !prev.classList.contains('matched')) prev.classList.remove('selected');
+      }
+      const el = document.getElementById(`ml-${posIdx}`);
+      if (el.classList.contains('matched')) return;
+      if (selected && selected.side === 'left' && selected.idx === posIdx) {
+        el.classList.remove('selected');
+        selected = null;
+        return;
+      }
+      el.classList.add('selected');
+      selected = { side: 'left', idx: posIdx };
+      if (selected && selected.side === 'right') tryMatch();
+    } else {
+      const el = document.getElementById(`mr-${posIdx}`);
+      if (el.classList.contains('matched')) return;
+      if (selected && selected.side === 'right') {
+        const prev = document.getElementById(`mr-${selected.posIdx}`);
+        if (prev && !prev.classList.contains('matched')) prev.classList.remove('selected');
+      }
+      el.classList.add('selected');
+      const rightSel = { side:'right', posIdx, origIdx };
+      if (selected && selected.side === 'left') {
+        tryMatchPair(selected, rightSel);
+      } else {
+        selected = rightSel;
+      }
+    }
+  };
+
+  // نسخة مبسطة: اختيار يسار ثم يمين
+  let leftSel  = null;
+  let rightSel = null;
+
+  // إعادة البناء مع منطق أوضح
+  container.innerHTML = `
+    <div class="activity-card">
+      <div class="activity-title">🔗 نشاط المطابقة</div>
+      <div class="activity-desc">انقري عنصرًا من العمود الأيمن ثم ما يطابقه من العمود الأيسر!</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px">
+        <div class="match-col-title">📌 اليوم / الحدث</div>
+        <div class="match-col-title">📌 التاريخ / التفصيل</div>
+      </div>
+      <div class="match-wrap">
+        <div class="match-left-col" id="match-left">
+          ${MATCH_DATA.map((d,i)=>`
+            <div class="match-item" id="ml-${i}" onclick="pickLeft(${i})">${d.left}</div>
+          `).join('')}
+        </div>
+        <div class="match-right-col" id="match-right">
+          ${rightShuffled.map((origIdx,pos)=>`
+            <div class="match-item" id="mr-${pos}" data-orig="${origIdx}" onclick="pickRight(${pos},${origIdx})">${MATCH_DATA[origIdx].right}</div>
+          `).join('')}
+        </div>
+      </div>
+      <div id="match-msg" style="text-align:center;font-size:13px;font-weight:700;min-height:24px;margin-top:8px;padding:8px"></div>
+      <div class="btn-wrap" id="match-nav" style="display:none">
+        <button class="btn btn-gold" onclick="finishMatch()">إنهاء النشاط 🎉</button>
+      </div>
+    </div>`;
+
+  window.pickLeft = function(idx) {
+    const el = document.getElementById(`ml-${idx}`);
+    if (el.classList.contains('matched')) return;
+    if (leftSel !== null) {
+      const prev = document.getElementById(`ml-${leftSel}`);
+      if (prev) prev.classList.remove('selected');
+    }
+    if (leftSel === idx) { leftSel = null; return; }
+    el.classList.add('selected');
+    leftSel = idx;
+    if (rightSel !== null) checkMatch();
+  };
+
+  window.pickRight = function(pos, origIdx) {
+    const el = document.getElementById(`mr-${pos}`);
+    if (el.classList.contains('matched')) return;
+    if (rightSel !== null) {
+      const prev = document.getElementById(`mr-${rightSel.pos}`);
+      if (prev) prev.classList.remove('selected');
+    }
+    if (rightSel && rightSel.pos === pos) { rightSel = null; return; }
+    el.classList.add('selected');
+    rightSel = { pos, origIdx };
+    if (leftSel !== null) checkMatch();
+  };
+
+  function checkMatch() {
+    attempts++;
+    const lEl = document.getElementById(`ml-${leftSel}`);
+    const rEl = document.getElementById(`mr-${rightSel.pos}`);
+    const msg  = document.getElementById('match-msg');
+    if (leftSel === rightSel.origIdx) {
+      // صحيح
+      lEl.classList.remove('selected'); lEl.classList.add('matched');
+      rEl.classList.remove('selected'); rEl.classList.add('matched');
+      matched++;
+      matchedSet.add(leftSel);
+      msg.style.color = 'var(--green-dark)';
+      msg.textContent = '✅ ممتاز! إجابة صحيحة!';
+      showPointPopup('+' + Math.round(ptsEach));
+    } else {
+      // خطأ
+      lEl.classList.add('wrong-match');
+      rEl.classList.add('wrong-match');
+      msg.style.color = 'var(--red)';
+      msg.textContent = '❌ حاولي مرة أخرى!';
+      setTimeout(() => {
+        lEl.classList.remove('wrong-match','selected');
+        rEl.classList.remove('wrong-match','selected');
+      }, 700);
+    }
+    leftSel = null; rightSel = null;
+    if (matched === MATCH_DATA.length) {
+      msg.textContent = '🎊 رائع! طابقتِ جميع العناصر!';
+      document.getElementById('match-nav').style.display = 'flex';
+    }
+  }
+  window.checkMatch = checkMatch;
+
+  window.finishMatch = function() {
+    if (!state.activityDone[2]) {
+      const pts = Math.round(matched * ptsEach);
+      state.activityPoints[2] = pts;
+      state.totalPoints      += pts;
+      state.activityDone[2]  = true;
+      refreshTopBarPoints();
+    }
+    launchConfetti();
+    container.innerHTML = `
+      <div class="activity-card">
+        <div class="activity-title">🔗 نشاط المطابقة</div>
+        <div class="activity-done-banner">🎉 أتممتِ النشاط! نقاطك: ${state.activityPoints[2]} / 25</div>
+        <div class="btn-wrap">
+          <button class="btn btn-primary" onclick="renderActivity(3)">النشاط التالي: بطاقات الكشف ←</button>
+        </div>
+      </div>`;
+    updateTopBar();
+  };
+}
+
+/* =====================================================
+   🃏 نشاط 4: بطاقات الكشف
+===================================================== */
+function renderFlipCards(container) {
+  const flippedSet = new Set();
+  const ptsEach = CONFIG.pointsPerActivity / FLIP_DATA.length;
+
+  container.innerHTML = `
+    <div class="activity-card">
+      <div class="activity-title">🃏 بطاقات الكشف</div>
+      <div class="activity-desc">انقري كل بطاقة لاكتشاف محتواها وتعلمي فضائل عشر ذي الحجة!</div>
+      <div class="flip-cards-grid">
+        ${FLIP_DATA.map((d,i) => `
+        <div class="flip-card" id="fc-${i}" onclick="flipCard(${i})">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <div class="card-icon">${d.icon}</div>
+              <div class="card-label">${d.front}</div>
+            </div>
+            <div class="flip-card-back">
+              <div class="card-emoji">✨</div>
+              <div class="card-info">${d.back}</div>
+            </div>
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="flip-cards-note">انقري كل بطاقة مرة واحدة لتحصلي على النقاط! (${FLIP_DATA.length} بطاقات)</div>
+      <div class="btn-wrap" id="flip-nav" style="display:none">
+        <button class="btn btn-gold" onclick="finishFlip()">🏁 إنهاء المسابقة وعرض النتيجة!</button>
+      </div>
+    </div>`;
+
+  window.flipCard = function(idx) {
+    const el = document.getElementById(`fc-${idx}`);
+    el.classList.toggle('flipped');
+    if (!flippedSet.has(idx) && el.classList.contains('flipped')) {
+      flippedSet.add(idx);
+      showPointPopup('+' + Math.round(ptsEach));
+      if (flippedSet.size === FLIP_DATA.length) {
+        document.getElementById('flip-nav').style.display = 'flex';
+      }
+    }
+  };
+
+  window.finishFlip = function() {
+    if (!state.activityDone[3]) {
+      const pts = Math.round(flippedSet.size * ptsEach);
+      state.activityPoints[3] = pts;
+      state.totalPoints      += pts;
+      state.activityDone[3]  = true;
+      refreshTopBarPoints();
+    }
+    launchConfetti();
+    showResults();
+  };
+}
+
+/* =====================================================
+   🏆 شاشة النتائج
+===================================================== */
+function showResults() {
+  document.getElementById('top-bar').style.display = 'none';
+  showScreen('results');
+  const total = state.totalPoints;
+  const pct   = Math.round((total / 100) * 100);
+
+  let msgClass, msgText;
+  if (total >= 80) {
+    msgClass = 'excellent';
+    msgText  = `🌟 ممتازة يا ${state.name}! حصلتِ على درجة رائعة. أنتِ نجمة ذي الحجة! 🌟`;
+  } else if (total >= 50) {
+    msgClass = 'good';
+    msgText  = `👍 أحسنتِ يا ${state.name}! مشاركة مميزة، واصلي التعلم والتطور!`;
+  } else {
+    msgClass = 'tryagain';
+    msgText  = `💪 هيّا يا ${state.name}! لا بأس، كل محاولة تعلّم. أعيدي المسابقة لتحسين نتيجتك!`;
+  }
+
+  const actNames = ['الاختيار من متعدد','الخط الزمني','المطابقة','بطاقات الكشف'];
+  const actIcons = ['📝','📅','🔗','🃏'];
+
+  document.getElementById('results-screen').innerHTML = `
+    <div class="results-card" style="max-width:560px;width:100%">
+      <div class="results-trophy">${total >= 80 ? '🏆' : total >= 50 ? '🥈' : '🎖️'}</div>
+      <div class="results-title">نتيجة المسابقة</div>
+      <div class="results-student">👩‍🎓 ${state.name}</div>
+      <div class="results-grade">📚 ${state.grade}</div>
+
+      <div class="score-circle-wrap">
+        <div class="score-circle" id="score-circle" style="--pct:0%">${total}/100</div>
+      </div>
+
+      <div class="activities-breakdown">
+        <div style="font-size:14px;font-weight:700;color:var(--text-mid);margin-bottom:10px;">تفصيل الدرجات:</div>
+        ${actNames.map((n,i) => `
+        <div class="breakdown-item">
+          <span class="breakdown-icon">${actIcons[i]}</span>
+          <span class="breakdown-name">${n}</span>
+          <div class="breakdown-bar-wrap"><div class="breakdown-bar" id="bb-${i}" style="width:0%"></div></div>
+          <span class="breakdown-score">${state.activityPoints[i]} / 25</span>
+        </div>`).join('')}
+      </div>
+
+      <div class="result-message ${msgClass}">${msgText}</div>
+
+      <div class="cert-section-title">🎓 شهادة المشاركة</div>
+      <div id="cert-wrap">
+        <canvas id="cert-canvas"></canvas>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn-gold" onclick="downloadCert()">⬇️ تنزيل الشهادة</button>
+        <button class="btn btn-purple" onclick="printCert()">🖨️ طباعة</button>
+      </div>
+
+      ${total >= 80 ? `
+      <div class="cert-section-title" style="margin-top:28px">🌟 شهادة التميز والفوز</div>
+      <div id="cert-wrap-win">
+        <canvas id="cert-canvas-win"></canvas>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn btn-gold" onclick="downloadCertWin()">⬇️ تنزيل شهادة الفوز</button>
+        <button class="btn btn-purple" onclick="printCertWin()">🖨️ طباعة شهادة الفوز</button>
+      </div>` : ''}
+
+      <div class="btn-wrap" style="margin-top:24px;border-top:1px dashed #ddd;padding-top:20px">
+        <button class="btn btn-primary" onclick="resetQuiz()">🔄 إعادة المسابقة</button>
+        <button class="btn btn-outline" onclick="copyLink()">🔗 نسخ رابط المسابقة</button>
+      </div>
+    </div>`;
+
+  // تأثير تعبئة الدائرة
+  setTimeout(() => {
+    const circle = document.getElementById('score-circle');
+    if (circle) circle.style.setProperty('--pct', pct + '%');
+    actNames.forEach((_,i) => {
+      const bar = document.getElementById(`bb-${i}`);
+      if (bar) bar.style.width = (state.activityPoints[i] / 25 * 100) + '%';
+    });
+  }, 200);
+
+  // رسم الشهادات
+  setTimeout(() => {
+    drawCertificate('cert-canvas', false);
+    if (total >= 80) drawCertificate('cert-canvas-win', true);
+    if (total >= 80) launchConfetti(80);
+  }, 400);
+}
+
+/* =====================================================
+   🎓 رسم الشهادة على Canvas
+===================================================== */
+function drawCertificate(canvasId, isWinner) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const W = 800, H = 550;
+  canvas.width  = W;
+  canvas.height = H;
+  canvas.style.width  = '100%';
+  canvas.style.height = 'auto';
+  const ctx = canvas.getContext('2d');
+
+  // خلفية
+  if (isWinner) {
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0,   '#0D2137');
+    bg.addColorStop(0.5, '#1A3A5E');
+    bg.addColorStop(1,   '#0D2137');
+    ctx.fillStyle = bg;
+  } else {
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0,   '#F5F0E8');
+    bg.addColorStop(0.5, '#FDECC8');
+    bg.addColorStop(1,   '#F5F0E8');
+    ctx.fillStyle = bg;
+  }
+  ctx.fillRect(0, 0, W, H);
+
+  // إطار خارجي
+  ctx.strokeStyle = isWinner ? '#FFD700' : '#C8860A';
+  ctx.lineWidth   = 12;
+  ctx.strokeRect(14, 14, W-28, H-28);
+  ctx.strokeStyle = isWinner ? '#FFF8DC' : '#E8C06A';
+  ctx.lineWidth   = 3;
+  ctx.strokeRect(24, 24, W-48, H-48);
+
+  // نجوم الفائز
+  if (isWinner) {
+    drawStars(ctx, W, H);
+  } else {
+    // زخارف إسلامية بسيطة
+    drawCornerOrnaments(ctx, W, H, '#E8C06A');
+  }
+
+  // عنوان الشهادة
+  ctx.textAlign    = 'center';
+  ctx.fillStyle    = isWinner ? '#FFD700' : '#8B6914';
+  ctx.font         = `bold 22px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(CONFIG.schoolName, W/2, 70);
+
+  const title = isWinner ? '🏆 شهادة تميز وفوز 🏆' : '📜 شهادة مشاركة';
+  ctx.fillStyle = isWinner ? '#FFD700' : '#4A2800';
+  ctx.font      = `bold 38px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(title, W/2, 130);
+
+  ctx.fillStyle = isWinner ? 'rgba(255,215,0,0.5)' : '#C8860A';
+  ctx.fillRect(W/2-160, 145, 320, 3);
+
+  // نص الشهادة
+  ctx.fillStyle = isWinner ? '#E0E8FF' : '#3A2200';
+  ctx.font      = `18px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText('تُمنح هذه الشهادة إلى الطالبة المتميزة', W/2, 195);
+
+  // اسم الطالبة
+  ctx.fillStyle = isWinner ? '#FFD700' : '#8B1A1A';
+  ctx.font      = `bold 34px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(state.name, W/2, 248);
+
+  ctx.fillStyle = isWinner ? '#B0C4FF' : '#5D4037';
+  ctx.font      = `17px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(state.grade, W/2, 280);
+
+  // موضوع ونتيجة
+  ctx.fillStyle = isWinner ? '#C8DFFF' : '#3A2200';
+  ctx.font      = `16px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(`لمشاركتها في مسابقة: ${CONFIG.quizTitle}`, W/2, 316);
+
+  if (isWinner) {
+    ctx.fillStyle = '#FFD700';
+    ctx.font      = `bold 20px 'Segoe UI', Tahoma, Arial`;
+    ctx.fillText(`بدرجة امتياز: ${state.totalPoints} / 100 🌟`, W/2, 348);
+  } else {
+    ctx.fillStyle = '#5D3A00';
+    ctx.font      = `16px 'Segoe UI', Tahoma, Arial`;
+    ctx.fillText(`بدرجة: ${state.totalPoints} / 100`, W/2, 348);
+  }
+
+  // التاريخ
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('ar-SA', { year:'numeric', month:'long', day:'numeric' });
+  ctx.fillStyle = isWinner ? '#9AB0FF' : '#795548';
+  ctx.font      = `14px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(`التاريخ: ${dateStr}`, W/2, 378);
+
+  // خط فاصل
+  ctx.fillStyle = isWinner ? 'rgba(255,215,0,0.4)' : '#C8860A';
+  ctx.fillRect(60, 400, W-120, 2);
+
+  // التوقيعات
+  const colA = 200, colB = W/2, colC = W-200;
+
+  ctx.fillStyle = isWinner ? '#B0C4FF' : '#3A2200';
+  ctx.font      = `14px 'Segoe UI', Tahoma, Arial`;
+  // تدوير للنص العربي إذا لزم - بدلاً عن ذلك نضعه مباشرة
+  ctx.fillText('مديرة المدرسة', colA, 430);
+  ctx.font = `bold 13px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillStyle = isWinner ? '#FFD700' : '#8B1A1A';
+  ctx.fillText(CONFIG.principalName, colA, 452);
+
+  ctx.fillStyle = isWinner ? '#FFD700' : '#C8860A';
+  ctx.font      = `bold 16px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText('✦', colB, 445);
+
+  ctx.fillStyle = isWinner ? '#B0C4FF' : '#3A2200';
+  ctx.font      = `14px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText('إعداد المعلمة', colC, 430);
+  ctx.font = `bold 13px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillStyle = isWinner ? '#FFD700' : '#8B1A1A';
+  ctx.fillText(CONFIG.teacherName, colC, 452);
+
+  // رسالة تهنئة
+  ctx.fillStyle = isWinner ? '#7EC8E3' : '#5D4037';
+  ctx.font      = `italic 15px 'Segoe UI', Tahoma, Arial`;
+  ctx.fillText(isWinner ? '«نفخر بك وبتفوقك — بالتوفيق دائمًا»' : '«شكرًا لمشاركتك — بارك الله فيك»', W/2, 510);
+}
+
+function drawStars(ctx, W, H) {
+  const starPositions = [
+    [60,60],[W-60,60],[60,H-60],[W-60,H-60],
+    [W/2,55],[W/2,H-55],[60,H/2],[W-60,H/2]
+  ];
+  starPositions.forEach(([x,y]) => {
+    drawStar(ctx, x, y, 5, 16, 8, '#FFD700', 0.7);
+  });
+}
+function drawStar(ctx, cx, cy, spikes, outerR, innerR, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle   = color;
+  ctx.beginPath();
+  let rot = (Math.PI/2) * 3;
+  const step = Math.PI / spikes;
+  ctx.moveTo(cx, cy - outerR);
+  for (let i = 0; i < spikes; i++) {
+    ctx.lineTo(cx + Math.cos(rot)*outerR, cy + Math.sin(rot)*outerR);
+    rot += step;
+    ctx.lineTo(cx + Math.cos(rot)*innerR, cy + Math.sin(rot)*innerR);
+    rot += step;
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+function drawCornerOrnaments(ctx, W, H, color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth   = 1.5;
+  [[40,40],[W-40,40],[40,H-40],[W-40,H-40]].forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.arc(x, y, 12, 0, Math.PI*2);
+    ctx.stroke();
+  });
+}
+
+/* =====================================================
+   ⬇️ تنزيل / طباعة الشهادات
+===================================================== */
+function downloadCert() {
+  const canvas = document.getElementById('cert-canvas');
+  const link   = document.createElement('a');
+  link.download = `شهادة-${state.name}.png`;
+  link.href     = canvas.toDataURL('image/png');
+  link.click();
+}
+function downloadCertWin() {
+  const canvas = document.getElementById('cert-canvas-win');
+  const link   = document.createElement('a');
+  link.download = `شهادة-تميز-${state.name}.png`;
+  link.href     = canvas.toDataURL('image/png');
+  link.click();
+}
+function printCert() {
+  const canvas  = document.getElementById('cert-canvas');
+  const dataURL = canvas.toDataURL('image/png');
+  const win     = window.open('', '_blank');
+  win.document.write(`<html><body style="margin:0;text-align:center"><img src="${dataURL}" style="max-width:100%"><script>window.onload=function(){window.print()}<\/script></body></html>`);
+  win.document.close();
+}
+function printCertWin() {
+  const canvas  = document.getElementById('cert-canvas-win');
+  const dataURL = canvas.toDataURL('image/png');
+  const win     = window.open('', '_blank');
+  win.document.write(`<html><body style="margin:0;text-align:center"><img src="${dataURL}" style="max-width:100%"><script>window.onload=function(){window.print()}<\/script></body></html>`);
+  win.document.close();
+}
+
+/* =====================================================
+   🔄 إعادة المسابقة
+===================================================== */
+function resetQuiz() {
+  state = { name:'', grade:'', currentActivity:0, totalPoints:0, activityPoints:[0,0,0,0], activityDone:[false,false,false,false] };
+  document.getElementById('student-name').value  = '';
+  document.getElementById('student-grade').value = '';
+  document.getElementById('top-bar').style.display = 'none';
+  document.getElementById('activity-screen').innerHTML = '';
+  document.getElementById('results-screen').innerHTML  = '';
+  showScreen('welcome');
+}
+
+/* =====================================================
+   🔗 نسخ رابط المسابقة
+===================================================== */
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href)
+    .then(() => alert('✅ تم نسخ رابط المسابقة! يمكنك مشاركته الآن.'))
+    .catch(() => alert('رابط الصفحة: ' + window.location.href));
+}
+
+/* =====================================================
+   ✨ تأثيرات بصرية
+===================================================== */
+function showPointPopup(text) {
+  const el = document.createElement('div');
+  el.className   = 'point-popup';
+  el.textContent = text;
+  el.style.top   = (80 + Math.random()*60) + 'px';
+  el.style.right = (20 + Math.random()*60) + '%';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+}
+
+function launchConfetti(count = 40) {
+  const colors = ['#FFD700','#27C37E','#FF6B6B','#42A5F5','#AB47BC','#FF8F00'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className  = 'confetti-piece';
+    el.style.cssText = `
+      left:${Math.random()*100}vw;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --dur:${2+Math.random()*2}s;
+      --del:${Math.random()*1.5}s;
+      transform:rotate(${Math.random()*360}deg);
+      width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+</script>
+</body>
+</html>
